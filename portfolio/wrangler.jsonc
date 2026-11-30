@@ -1,0 +1,12 @@
+// Cloudflare deploy config: serve the Vite build output as static assets.
+// Build first (npm run build), then `npx wrangler deploy` uploads ./dist.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths like /cases/premio fall back to index.html so Vue Router can handle them
+    "not_found_handling": "single-page-application"
+  }
+}

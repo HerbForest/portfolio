@@ -14,15 +14,25 @@ npm run build     # produktionsbuild til dist/
 npm run preview   # serve dist/ lokalt
 ```
 
-## Deploy: Cloudflare Pages
-Forbind GitHub-repoet i Cloudflare-dashboardet (Workers & Pages → Create → Pages → Connect to Git):
+## Deploy: Cloudflare
+Projektet ligger i undermappen `portfolio/`. Derfor **skal** root directory sættes, ellers serverer Cloudflare den rå kildekode og fejler med `Failed to resolve module specifier "vue"`.
+
+**Workers-flow** (Workers & Pages → Create → Import a repository). `wrangler.jsonc` peger på `dist/` og slår SPA-fallback til.
 
 | Indstilling | Værdi |
 |---|---|
-| Production branch | `main` |
+| Root directory (Path) | `portfolio` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+**Pages-flow** (Create → Pages → Connect to Git):
+
+| Indstilling | Værdi |
+|---|---|
+| Framework preset | Vue (eller None) |
 | Root directory | `portfolio` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Env var | `NODE_VERSION=22` |
 
-Hvert push til `main` deployer automatisk. Security- og cache-headers ligger i `public/_headers`. SPA-routing virker uden ekstra opsætning, fordi Pages falder tilbage til `index.html`, når der ikke findes en `404.html`.
+Hvert push til `main` deployer automatisk. Security- og cache-headers ligger i `public/_headers`.

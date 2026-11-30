@@ -1,9 +1,9 @@
 <template>
     <footer>
-        <span class="footer-note">© 2026 Valdemar · Web Developer</span>
+        <span class="footer-note">© 2026 Valdemar · Fullstack Developer</span>
         <span class="footer-note footer-status">
             <span class="status-dot"></span>
-            Åben for praktik
+            Åben for fuldtidsstilling
         </span>
     </footer>
 </template>

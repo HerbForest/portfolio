@@ -3,16 +3,56 @@
         <div class="projects-header">
             <div>
                 <div class="section-label">Projekter</div>
-                <h2 class="section-title">Valgte <em>Projekter</em></h2>
+                <h2 class="section-title">Udvalgte <em>Cases</em></h2>
             </div>
         </div>
 
         <div class="projects-grid">
-            <!-- Milton House — featured -->
-            <ProjectCard :featured="true" type="Semesterprojekt · Akademisk" title="Milton House"
+            <!-- PREMIO COLLAB — featured -->
+            <ProjectCard :featured="true" type="Praktik · Sundheds-IT · OUH · 2026" title="PREMIO COLLAB: Støtteapp til kontrolscanninger"
+                desc="Webapplikation til patienter med metastatisk brystkræft og deres pårørende, udviklet i et EU-finansieret forskningsprojekt. Fra content tree og Figma-wireframes over seks workshops med patienter, pårørende og klinikere til en hostet, responsiv app. WCAG-kontrast målt til 8,0:1. AI-assistent prototypet med RAG og 22 sprogmodeller benchmarket direkte i browseren."
+                :stack="['Vue', 'SCSS design tokens', 'Figma', 'Cloudflare Pages', 'Python', 'Ollama', 'ChromaDB', 'WebLLM', 'WCAG']"
+                :links="[
+                    { label: 'Læs casen', icon: 'arrow', href: '/cases/premio' },
+                    { label: 'Live app', icon: 'globe', href: 'https://metastatiskbrystkraeft.pages.dev/' },
+                    { label: 'Designsystem', icon: 'globe', href: 'https://metastatiskbrystkraeft.pages.dev/design-system' },
+                ]">
+                <template #visual>
+                    <img :src="shot('https://metastatiskbrystkraeft.pages.dev/')"
+                        alt="Skærmbillede af forsiden på støtteappen til kontrolscanninger" loading="lazy" />
+                </template>
+            </ProjectCard>
+
+            <!-- Bachelor -->
+            <ProjectCard type="Bachelorprojekt · I gang" title="Databasearkitektur til kritisk infrastruktur"
+                desc="Vurdering af det rette arkitektoniske design og databasevalg til et system for kritisk infrastruktur: PostgreSQL med PostGIS til geografiske og relationelle data, InfluxDB til tidsseriedata fra målinger og en React-frontend ovenpå. Fokus på at begrunde valget ud fra krav som datatyper, forespørgselsmønstre, drift og robusthed."
+                :stack="['PostgreSQL', 'PostGIS', 'InfluxDB', 'React', 'Arkitektur']">
+                <template #visual>
+                    <svg viewBox="0 0 260 146" xmlns="http://www.w3.org/2000/svg" role="img"
+                        aria-label="Illustration: kort med geodata ved siden af en tidsserie-graf">
+                        <rect width="260" height="146" fill="#0a2e26" />
+                        <g stroke="rgba(255,243,198,0.08)" stroke-width="0.6">
+                            <path d="M20 20h100M20 45h100M20 70h100M20 95h100M20 120h100" />
+                            <path d="M20 20v100M45 20v100M70 20v100M95 20v100M120 20v100" />
+                        </g>
+                        <path d="M28 104 L52 78 L78 88 L102 52 L114 36" fill="none" stroke="#D79706" stroke-width="1.4" />
+                        <g fill="#D79706">
+                            <circle cx="28" cy="104" r="3" /><circle cx="52" cy="78" r="3" />
+                            <circle cx="78" cy="88" r="3" /><circle cx="102" cy="52" r="3" /><circle cx="114" cy="36" r="3" />
+                        </g>
+                        <text x="20" y="136" font-family="monospace" font-size="8" fill="#7ab89e">PostGIS</text>
+                        <path d="M140 120h100M140 20v100" stroke="rgba(255,243,198,0.15)" stroke-width="0.8" />
+                        <polyline fill="none" stroke="#f0b030" stroke-width="1.4"
+                            points="140,92 150,86 160,95 170,70 180,78 190,60 200,66 210,48 220,58 230,40 240,46" />
+                        <text x="140" y="136" font-family="monospace" font-size="8" fill="#7ab89e">InfluxDB</text>
+                    </svg>
+                </template>
+            </ProjectCard>
+
+            <!-- Milton House -->
+            <ProjectCard type="Semesterprojekt · Akademisk" title="Milton House"
                 desc="Webapplikation til forbedret kommunikation og transparens mellem byggeklienter og byggeledere. Indeholder rollebaseret routing, Gantt-diagram til projektplanlægning, billedgalleri med Firebase Storage og realtidsopdateringer via Firestore."
-                :stack="['Vue 3', 'Firebase', 'Firestore', 'Vue Router', 'SCSS/BEM', 'GitHub Actions', 'JSDoc']"
-                :links="[{ label: 'Live demo', icon: 'globe', href: '#' }, { label: 'GitHub', icon: 'github', href: '#' }]">
+                :stack="['Vue 3', 'Firebase', 'Firestore', 'Vue Router', 'SCSS/BEM', 'GitHub Actions', 'JSDoc']">
                 <template #visual>
                     <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" style="background:#0d3f35;">
                         <rect width="500" height="340" fill="#0d3f35" />
@@ -112,7 +152,7 @@
             >
                 <template #visual>
                     <img
-                        :src="`https://s0.wordpress.com/mshots/v1/${encodeURIComponent('https://dexpok.web.app/')}?w=640&h=400`"
+                        :src="shot('https://dexpok.web.app/')"
                         alt="Dexpok screenshot"
                         loading="lazy"
                     />
@@ -124,6 +164,8 @@
 
 <script setup>
 import ProjectCard from './ProjectCard.vue'
+
+const shot = (url) => `https://s0.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=960&h=600`
 </script>
 
 <style scoped>

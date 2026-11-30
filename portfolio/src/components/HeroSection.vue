@@ -15,15 +15,15 @@
     </div>
 
     <div class="hero-inner">
-      <div class="hero-eyebrow">Søger praktikplads — Frontend</div>
+      <div class="hero-eyebrow">Søger fuldtidsstilling — Fullstack / Webudvikler</div>
       <h1 class="hero-name">
         Valdemar<br>
-        <em>Web Developer</em>
+        <em>Fullstack Developer</em>
       </h1>
       <p class="hero-subtitle">
-        Professionsbachelor i webudvikling. Bygger moderne, skalerbare applikationer med
-        <strong>Vue 3</strong>, <strong>JavaScript</strong> og <strong>Firestore</strong>
-        — med sans for datastruktur, clean code og brugeroplevelse.
+        Professionsbachelor i webudvikling med fokus på arkitektur og datavalg. Jeg tager et produkt
+        fra brugerworkshop til hostet løsning, med <strong>Vue / React</strong>,
+        <strong>PostgreSQL / PostGIS</strong> og <strong>AI (RAG og lokale LLM'er)</strong>.
       </p>
       <div class="hero-tags">
         <span class="tag" v-for="tag in tags" :key="tag">{{ tag }}</span>
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-const tags = ['Vue 3', 'JavaScript', 'Firebase', 'Firestore', 'SCSS / BEM', 'Vue Router', 'REST APIs', 'Git / CI-CD']
+const tags = ['Vue 3', 'React', 'PostgreSQL / PostGIS', 'InfluxDB', 'Python', 'RAG / LLM', 'Figma', 'WCAG', 'Cloudflare / CI-CD']
 </script>
 
 <style scoped>

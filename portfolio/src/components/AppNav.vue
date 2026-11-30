@@ -1,10 +1,17 @@
 <script setup>
 import { ref } from 'vue'
 const menuOpen = ref(false)
+
+const links = [
+    { label: 'Om mig', hash: '#about' },
+    { label: 'Cases', hash: '#projekter' },
+    { label: 'Arbejdsform', hash: '#arbejdsform' },
+    { label: 'Kontakt', hash: '#kontakt' },
+]
 </script>
 <template>
     <nav :class="{ open: menuOpen }">
-        <div class="nav-logo">V<span>.</span>Dev</div>
+        <RouterLink to="/" class="nav-logo" @click="menuOpen = false">V<span>.</span>Dev</RouterLink>
 
         <button class="nav-toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
             <span></span>
@@ -13,14 +20,12 @@ const menuOpen = ref(false)
         </button>
 
         <ul class="nav-links">
-            <li><a href="#about" @click="menuOpen = false">Om mig</a></li>
-            <li><a href="#projekter" @click="menuOpen = false">Projekter</a></li>
-            <li><a href="#wordpress" @click="menuOpen = false">WordPress</a></li>
-            <li><a href="#kompetencer" @click="menuOpen = false">Kompetencer</a></li>
-            <li><a href="#kontakt" @click="menuOpen = false">Kontakt</a></li>
+            <li v-for="link in links" :key="link.hash">
+                <RouterLink :to="{ path: '/', hash: link.hash }" @click="menuOpen = false">{{ link.label }}</RouterLink>
+            </li>
         </ul>
 
-        <div class="nav-dot" title="Available for internship"></div>
+        <div class="nav-dot" title="Åben for fuldtidsstilling"></div>
     </nav>
 </template>
 

@@ -1,4 +1,6 @@
 <script setup>
+import { ref, computed } from 'vue'
+
 const sites = [
     { name: 'Nadine Hammele', url: 'https://www.nadinehammele.de/', tld: '.de' },
     { name: 'Anton Nootenboom', url: 'https://www.antonnootenboom.nl/', tld: '.nl' },
@@ -11,6 +13,9 @@ const sites = [
     { name: 'Oliver Straubel', url: 'https://www.oliver-straubel.de/', tld: '.de' },
 ]
 
+const showAll = ref(false)
+const visibleSites = computed(() => (showAll.value ? sites : sites.slice(0, 3)))
+
 function screenshotUrl(url) {
     return `https://s0.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=640&h=400`
 }
@@ -20,13 +25,13 @@ function screenshotUrl(url) {
         <div class="projects-header">
             <div>
                 <div class="section-label">WordPress · Klientarbejde</div>
-                <h2 class="section-title">Designede & bygget <em>Onepagesider</em></h2>
+                <h2 class="section-title section-title--small">Designede & byggede <em>onepagesider</em></h2>
             </div>
             <p class="header-note">9 live klientprojekter — design, opbygning og lancering</p>
         </div>
 
         <div class="wp-grid">
-            <a v-for="site in sites" :key="site.url" :href="site.url" target="_blank" rel="noopener noreferrer"
+            <a v-for="site in visibleSites" :key="site.url" :href="site.url" target="_blank" rel="noopener noreferrer"
                 class="wp-card">
                 <div class="wp-card-top">
                     <div class="browser-bar">
@@ -57,11 +62,46 @@ function screenshotUrl(url) {
                 </div>
             </a>
         </div>
+
+        <div class="wp-more" v-if="sites.length > 3">
+            <button type="button" class="wp-toggle" :aria-expanded="showAll" @click="showAll = !showAll">
+                {{ showAll ? 'Vis færre' : 'Vis alle ' + sites.length }}
+            </button>
+        </div>
     </section>
 </template>
 
 
 <style scoped>
+.section-title--small {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.wp-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.wp-toggle {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    background: rgba(215, 151, 6, 0.05);
+    border: 1px solid rgba(215, 151, 6, 0.35);
+    border-radius: 2px;
+    padding: 0.7rem 1.5rem;
+    min-height: 44px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover {
+        background: rgba(215, 151, 6, 0.12);
+        border-color: var(--gold);
+    }
+}
+
 section {
     max-width: 1100px;
     margin: 0 auto;
@@ -177,7 +217,7 @@ section {
 }
 
 .wp-preview {
-    height: 160px;
+    height: 120px;
     position: relative;
     overflow: hidden;
     background: var(--dark3);

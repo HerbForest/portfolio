@@ -1,38 +1,28 @@
-# portfolio
+# Portfolio: Valdemar
 
-This template should help get you started developing with Vue 3 in Vite.
+Personlig portfolio bygget med **Vue 3 + Vite**, Vue Router og SCSS.
 
-## Recommended IDE Setup
+## Indhold
+- Forside: hero, om mig og stack, udvalgte cases, arbejdsform, WordPress-klientarbejde og kontakt
+- `/cases/premio`: udvidet case om praktikken på OUH / PREMIO COLLAB (proces, brugerinddragelse, WCAG, arkitektur og WebGPU-benchmark af AI-modeller)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
+## Udvikling
 ```sh
 npm install
+npm run dev       # dev-server
+npm run build     # produktionsbuild til dist/
+npm run preview   # serve dist/ lokalt
 ```
 
-### Compile and Hot-Reload for Development
+## Deploy: Cloudflare Pages
+Forbind GitHub-repoet i Cloudflare-dashboardet (Workers & Pages → Create → Pages → Connect to Git):
 
-```sh
-npm run dev
-```
+| Indstilling | Værdi |
+|---|---|
+| Production branch | `main` |
+| Root directory | `portfolio` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Env var | `NODE_VERSION=22` |
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+Hvert push til `main` deployer automatisk. Security- og cache-headers ligger i `public/_headers`. SPA-routing virker uden ekstra opsætning, fordi Pages falder tilbage til `index.html`, når der ikke findes en `404.html`.

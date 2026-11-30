@@ -4,8 +4,9 @@
             <div class="section-label" style="justify-content: center;">Kontakt</div>
             <h2 class="contact-big">Lad os <em>snakke</em></h2>
             <p class="body-text" style="margin-bottom: 2rem; color: var(--text-muted);">
-                Jeg søger en praktikplads indenfor frontend-udvikling fra begyndelsen af august. 2026.
-                Jeg er fleksibel på lokation og åben for både remote og på kontoret.
+                Jeg søger en fuldtidsstilling som fullstack- eller webudvikler efter min bachelor, gerne
+                hvor arkitektur, data og brugere betyder noget. Jeg er fleksibel på lokation og åben for både
+                remote og arbejde på kontoret.
             </p>
             <a href="mailto:fe13valseh@gmail.com" class="contact-email">fe13valseh@gmail.com</a>
 

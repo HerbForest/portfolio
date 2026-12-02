@@ -1,14 +1,23 @@
 <script setup>
 import BenchmarkChart from '@/components/case/BenchmarkChart.vue'
+import PostHeading from '@/components/map/PostHeading.vue'
+import ContourLines from '@/components/map/ContourLines.vue'
+import PhoneMockup from '@/components/PhoneMockup.vue'
+
+const screens = [
+    { src: '/images/premio/forside.png', alt: 'Forsiden: At leve med kontrolscanninger', caption: 'Forside' },
+    { src: '/images/premio/forlob.png', alt: 'Forløbssiden: Hvor er du i dit forløb?', caption: 'Forløb' },
+    { src: '/images/premio/paarorende.png', alt: 'Pårørende-siden: At være pårørende', caption: 'Pårørende' },
+]
 
 const facts = [
-    { label: 'Periode', value: 'August–oktober 2026' },
-    { label: 'Rolle', value: 'Designer og udvikler (praktikant)' },
+    { label: 'Periode', value: 'Praktik aug.–okt. 2026, derefter studiejob' },
+    { label: 'Rolle', value: 'Designer og webudvikler' },
     { label: 'Organisation', value: 'Odense Universitetshospital · PREMIO COLLAB' },
     { label: 'Målgruppe', value: 'Patienter med metastatisk brystkræft og pårørende' },
 ]
 
-const stack = ['Figma', 'Vue', 'SCSS design tokens', 'Cloudflare Pages', 'GitHub CI/CD', 'Python', 'Ollama', 'ChromaDB', 'WebLLM', 'transformers.js', 'Mistral API']
+const stack = ['Figma', 'Vue', 'SCSS tokens', 'Cloudflare Pages', 'GitHub CI/CD', 'Python', 'Ollama', 'ChromaDB', 'WebLLM', 'transformers.js', 'Mistral API']
 
 const timeline = [
     { phase: 'Forstå', text: 'Tidsplan og content tree over sider og navigation. Research i UX for seniorer med udgangspunkt i borger.dk og MineAftaler.' },
@@ -28,6 +37,18 @@ const a11y = [
     { k: 'Sprog', v: 'Enkel tone, fordi brugerne ofte læser, mens de er bekymrede.' },
 ]
 
+const tradeoffs = [
+    { head: 'Lokal server', text: 'Svartiden faldt fra 90 til 17 sek. på CPU med en mindre model og en flersproget embedding. Men AI-løsningen måtte ikke ligge på regionens server.' },
+    { head: 'Cloud-API (Mistral)', text: 'Markant hurtigere og europæisk, men brugernes spørgsmål forlader enheden. Det er et sikkerhedsspørgsmål, som organisationen skulle tage stilling til.' },
+    { head: 'I browseren (WebGPU)', text: 'Ingen server, og intet forlader enheden. Kravet er en model, der er lille nok til at downloade, kompatibel med WebGPU og god til dansk på én gang.' },
+]
+
+const stats = [
+    { num: '0,80', sub: 'vs 0,43', label: 'Bedste model (Qwen3.5 2B via WebLLM) mod søgning alene' },
+    { num: '77,5 s', sub: '→ 3,2 s', label: 'Samme model, to runtimes (transformers.js vs. WebLLM). Runtimen betød mere end modellen.' },
+    { num: '≈ 1 GB', sub: '', label: 'Under 1 GB scorede ingen model mere end 0,13 over søgningen alene' },
+]
+
 const learnings = [
     'Afklar hosting- og driftskrav, før du vælger teknologi. Havde jeg spurgt AI-eksperten om hosting tidligere, havde jeg sparet uger.',
     'En midlertidig løsning kan være den rigtige, hvis den besvarer det spørgsmål, du har brug for svar på.',
@@ -38,256 +59,264 @@ const learnings = [
 </script>
 
 <template>
-    <article class="case">
-        <!-- Header -->
-        <header class="case-hero">
-            <RouterLink :to="{ path: '/', hash: '#projekter' }" class="back-link">← Alle cases</RouterLink>
-            <div class="section-label">Case · Praktik · Sundheds-IT</div>
-            <h1 class="case-title">Støtteapp til patienter <em>i kontrolscanninger</em></h1>
-            <p class="case-lead">
-                En webapplikation, der fortæller patienter med metastatisk brystkræft og deres pårørende, hvad der
-                sker før og efter en kontrolscanning, og hvad der kan hjælpe dem undervejs. Den er bygget i
-                EU-projektet PREMIO COLLAB på Odense Universitetshospital.
-            </p>
-            <div class="case-links">
-                <a href="https://metastatiskbrystkraeft.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn">Se live app ↗</a>
-                <a href="https://metastatiskbrystkraeft.pages.dev/design-system" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Designsystem ↗</a>
+    <article>
+        <!-- Start -->
+        <header class="band band--course band--course-start case-hero" style="--course-top: 9.4rem">
+            <ContourLines :hills="[{ cx: 1100, cy: 300, r: 30, step: 26, rings: 10, seed: 2.2 }, { cx: 250, cy: 820, r: 20, step: 24, rings: 6, seed: 0.9 }]" />
+            <div class="band__inner case-hero__inner">
+                <span class="case-hero__start" aria-hidden="true">
+                    <svg viewBox="0 0 44 44" width="44" height="44">
+                        <polygon points="22,5 40,37 4,37" fill="var(--ground)" stroke="var(--overprint)" stroke-width="3" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <RouterLink :to="{ path: '/', hash: '#projekter' }" class="text-link back">← Alle cases</RouterLink>
+                <p class="label case-hero__label">Case · Sundheds-IT · PREMIO COLLAB</p>
+                <h1 class="case-hero__title">Støtteapp til patienter i kontrolscanninger</h1>
+                <p class="lead">
+                    En webapplikation, der fortæller patienter med metastatisk brystkræft og deres pårørende, hvad der
+                    sker før og efter en kontrolscanning, og hvad der kan hjælpe dem undervejs. Den er bygget i
+                    EU-projektet PREMIO COLLAB på Odense Universitetshospital, hvor jeg i dag arbejder som
+                    webudvikler i studiejob.
+                </p>
+                <div class="actions">
+                    <a href="https://metastatiskbrystkraeft.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn">
+                        Se live app <span aria-hidden="true">↗</span><span class="visually-hidden">(åbner i nyt vindue)</span>
+                    </a>
+                    <a href="https://metastatiskbrystkraeft.pages.dev/design-system" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+                        Designsystem <span aria-hidden="true">↗</span><span class="visually-hidden">(åbner i nyt vindue)</span>
+                    </a>
+                </div>
+
+                <ul class="screens" aria-label="Skærmbilleder fra appen på mobil">
+                    <li v-for="sc in screens" :key="sc.src" class="screens__item">
+                        <PhoneMockup :src="sc.src" :alt="sc.alt" />
+                        <span class="label">{{ sc.caption }}</span>
+                    </li>
+                </ul>
             </div>
         </header>
 
-        <!-- Overview -->
-        <section class="case-section" aria-labelledby="overblik">
-            <div class="two-col">
-                <div>
-                    <div class="section-label" id="overblik">Overblik</div>
-                    <h2 class="section-title">Konteksten</h2>
-                    <p class="body-text">
-                        PREMIO COLLAB er et EU-finansieret forskningsprojekt med en bevilling på 60 mio. kr. under
-                        EU's Kræftmission. Projektet samler <strong>11 hospitaler</strong> og undersøger i et
-                        randomiseret forsøg, om PET/CT-baseret kontrol forbedrer overlevelse og livskvalitet sammenlignet
-                        med almindelig CT.
-                    </p>
-                    <p class="body-text">
-                        Jeg arbejdede i arbejdspakken om patienter og pårørende. Min opgave var at
-                        <strong>designe og udvikle en intervention</strong>, en støtteapplikation baseret på en
-                        forskningsartikel skrevet af min leder. Målgruppen er primært ældre og mennesker under pres.
-                    </p>
+        <!-- 1 Overview -->
+        <section class="band band--paper band--course" aria-labelledby="overblik">
+            <div class="band__inner">
+                <PostHeading num="1" label="Overblik" id="overblik">Konteksten</PostHeading>
+                <div class="two-col">
+                    <div class="prose">
+                        <p>
+                            PREMIO COLLAB er et EU-finansieret forskningsprojekt med en bevilling på 60 mio. kr. under
+                            EU's Kræftmission. Projektet samler <strong>11 hospitaler</strong> og undersøger i et
+                            randomiseret forsøg, om PET/CT-baseret kontrol forbedrer overlevelse og livskvalitet
+                            sammenlignet med almindelig CT.
+                        </p>
+                        <p>
+                            Jeg arbejder i arbejdspakken om patienter og pårørende. Opgaven var at
+                            <strong>designe og udvikle en intervention</strong>, en støtteapplikation baseret på en
+                            forskningsartikel skrevet af min leder. Målgruppen er primært ældre og mennesker under pres.
+                        </p>
+                    </div>
+                    <aside class="facts card" aria-label="Fakta om projektet">
+                        <dl>
+                            <div v-for="f in facts" :key="f.label" class="fact">
+                                <dt class="label">{{ f.label }}</dt>
+                                <dd>{{ f.value }}</dd>
+                            </div>
+                        </dl>
+                        <ul class="chips facts__stack" aria-label="Teknologier">
+                            <li class="chip" v-for="t in stack" :key="t">{{ t }}</li>
+                        </ul>
+                    </aside>
                 </div>
-                <aside class="fact-box" aria-label="Fakta om projektet">
-                    <dl>
-                        <div v-for="f in facts" :key="f.label" class="fact">
-                            <dt>{{ f.label }}</dt>
-                            <dd>{{ f.value }}</dd>
+            </div>
+        </section>
+
+        <!-- 2 Process -->
+        <section class="band band--course" aria-labelledby="proces">
+            <div class="band__inner">
+                <PostHeading num="2" label="Proces" id="proces">Fra content tree til hostet produkt</PostHeading>
+                <ol class="timeline">
+                    <li v-for="(t, i) in timeline" :key="t.phase" class="timeline__item card">
+                        <span class="timeline__num" aria-hidden="true">{{ i + 1 }}</span>
+                        <div>
+                            <h3 class="timeline__phase">{{ t.phase }}</h3>
+                            <p class="timeline__text">{{ t.text }}</p>
                         </div>
-                    </dl>
-                    <div class="fact-stack">
-                        <span class="pill" v-for="t in stack" :key="t">{{ t }}</span>
-                    </div>
-                </aside>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <hr class="divider">
-
-        <!-- Process -->
-        <section class="case-section" aria-labelledby="proces">
-            <div class="section-label" id="proces">Proces</div>
-            <h2 class="section-title">Fra content tree <em>til hostet produkt</em></h2>
-            <ol class="timeline">
-                <li v-for="(t, i) in timeline" :key="t.phase" class="timeline-item">
-                    <span class="timeline-num">{{ String(i + 1).padStart(2, '0') }}</span>
-                    <div>
-                        <div class="timeline-phase">{{ t.phase }}</div>
-                        <p class="timeline-text">{{ t.text }}</p>
+        <!-- 3 Soft values -->
+        <section class="band band--paper band--course" aria-labelledby="samarbejde">
+            <div class="band__inner">
+                <PostHeading num="3" label="Brugerinddragelse og tværfagligt samarbejde" id="samarbejde">
+                    To slags feedback, to forskellige spørgsmål
+                </PostHeading>
+                <div class="two-col">
+                    <div class="prose">
+                        <p>
+                            Workshopperne var semistrukturerede interviews kombineret med en uformel concurrent
+                            think-aloud. Jeg låste bevidst ikke, hvad deltagerne skulle finde. I stedet spurgte vi ind
+                            til deres holdning til det, de mødte.
+                        </p>
+                        <p>
+                            Det vigtigste, jeg lærte: <strong>Patienterne fortalte mig, om det føltes forståeligt og
+                            trygt.</strong> <strong>Klinikerne fortalte mig, om indholdet var rigtigt.</strong> Det er
+                            et sundhedsfagligt produkt, og jeg kan ikke selv vurdere, om indholdet er korrekt.
+                        </p>
+                        <p>
+                            Feedback skal omsættes til beslutninger, også når et forslag ender med at blive fjernet. Et
+                            link til en bestemt hospitalspræst blev taget ud igen, fordi det kun var relevant for én
+                            region. Det blev i stedet til en anbefaling om at kontakte sin lokale præst.
+                        </p>
                     </div>
-                </li>
-            </ol>
-        </section>
-
-        <hr class="divider">
-
-        <!-- Soft values -->
-        <section class="case-section" aria-labelledby="samarbejde">
-            <div class="section-label" id="samarbejde">Brugerinddragelse og tværfagligt samarbejde</div>
-            <h2 class="section-title">To slags feedback, <em>to forskellige spørgsmål</em></h2>
-            <div class="two-col">
-                <div>
-                    <p class="body-text">
-                        Workshopperne var semistrukturerede interviews kombineret med en uformel concurrent
-                        think-aloud. Jeg låste bevidst ikke, hvad deltagerne skulle finde. I stedet spurgte vi ind til
-                        deres holdning til det, de mødte.
-                    </p>
-                    <p class="body-text">
-                        Det vigtigste, jeg lærte: <strong>Patienterne fortalte mig, om det føltes forståeligt og
-                        trygt.</strong> <strong>Klinikerne fortalte mig, om indholdet var rigtigt.</strong> Det er et
-                        sundhedsfagligt produkt, og jeg kan ikke selv vurdere, om indholdet er korrekt.
-                    </p>
-                    <p class="body-text">
-                        Feedback skal omsættes til beslutninger, også når et forslag ender med at blive fjernet. Et
-                        link til en bestemt hospitalspræst blev taget ud igen, fordi det kun var relevant for én
-                        region. Det blev i stedet til en anbefaling om at kontakte sin lokale præst.
-                    </p>
-                </div>
-                <div>
-                    <p class="body-text">
-                        Jeg arbejdede sammen med en sygeplejerske og forsker, IT-afdelingens webudvikler og data
-                        scientist, en psykolog, en hospitalspræst og projektledelsen. Meget af arbejdet handlede om at
-                        <strong>oversætte</strong>: designvalg til folk, der tænker i patientforløb, og tekniske
-                        begrænsninger til folk, der tænker i forskning.
-                    </p>
-                    <blockquote class="quote">
-                        Beslutningen om ikke at gå videre med AI-assistenten blev truffet på et grundlag, som både de
-                        kliniske og de tekniske kolleger kunne forstå. AI-delen forsvandt ikke bare.
-                    </blockquote>
-                </div>
-            </div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- Accessibility -->
-        <section class="case-section" aria-labelledby="wcag">
-            <div class="section-label" id="wcag">Tilgængelighed · WCAG</div>
-            <h2 class="section-title">Mange små beslutninger, <em>hele vejen</em></h2>
-            <div class="a11y-grid">
-                <div v-for="a in a11y" :key="a.k" class="a11y-card">
-                    <div class="a11y-key">{{ a.k }}</div>
-                    <p>{{ a.v }}</p>
-                </div>
-            </div>
-            <p class="body-text note">
-                Indbygget oplæsning blev overvejet og fravalgt. De brugere, der har mest brug for det, har allerede
-                deres egne værktøjer eller browserens oplæsning. Ærlig begrænsning: løsningen er ikke testet med
-                brugere af hjælpemidler.
-            </p>
-        </section>
-
-        <hr class="divider">
-
-        <!-- Architecture -->
-        <section class="case-section" aria-labelledby="arkitektur">
-            <div class="section-label" id="arkitektur">Arkitektur og tekniske valg</div>
-            <h2 class="section-title">Hvor må AI'en <em>køre?</em></h2>
-            <p class="body-text">
-                Proof of concept'et var en RAG-løsning: en flersproget embedding-model, der forstår dansk og søger i
-                ChromaDB, og en lokal sprogmodel via Ollama, der formulerer svaret. Workshoppen skulle foregå
-                online med kort varsel, så jeg delte løsningen op.
-            </p>
-
-            <figure class="arch">
-                <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img"
-                    aria-labelledby="arch-title arch-desc">
-                    <title id="arch-title">Arkitektur for proof of concept</title>
-                    <desc id="arch-desc">Brugerens browser henter frontend fra Cloudflare Pages. AI-spørgsmål går via en
-                        Cloudflare Tunnel til en lokal Python-backend med Ollama og ChromaDB.</desc>
-                    <defs>
-                        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M0 0L10 5L0 10z" fill="#7ab89e" />
-                        </marker>
-                    </defs>
-                    <g font-family="DM Mono, monospace" font-size="12">
-                        <rect x="10" y="70" width="130" height="60" rx="6" fill="#134f42" stroke="#D79706" stroke-opacity="0.5" />
-                        <text x="75" y="97" text-anchor="middle" fill="#FFF3C6">Bruger</text>
-                        <text x="75" y="115" text-anchor="middle" fill="#7ab89e" font-size="10">browser / mobil</text>
-
-                        <rect x="210" y="10" width="170" height="60" rx="6" fill="#134f42" stroke="#D79706" stroke-opacity="0.5" />
-                        <text x="295" y="37" text-anchor="middle" fill="#FFF3C6">Cloudflare Pages</text>
-                        <text x="295" y="55" text-anchor="middle" fill="#7ab89e" font-size="10">Vue-frontend · CI fra GitHub</text>
-
-                        <rect x="210" y="130" width="170" height="60" rx="6" fill="#134f42" stroke="#D79706" stroke-opacity="0.5" stroke-dasharray="4 3" />
-                        <text x="295" y="157" text-anchor="middle" fill="#FFF3C6">Cloudflare Tunnel</text>
-                        <text x="295" y="175" text-anchor="middle" fill="#7ab89e" font-size="10">ny URL ved hver start</text>
-
-                        <rect x="450" y="110" width="260" height="80" rx="6" fill="#134f42" stroke="#D79706" stroke-opacity="0.5" />
-                        <text x="580" y="135" text-anchor="middle" fill="#FFF3C6">Lokal Python-backend</text>
-                        <text x="580" y="155" text-anchor="middle" fill="#7ab89e" font-size="10">Ollama (Gemma 3 4B) · generering</text>
-                        <text x="580" y="172" text-anchor="middle" fill="#7ab89e" font-size="10">ChromaDB + flersproget embedding</text>
-
-                        <path d="M140 90 L208 50" stroke="#7ab89e" stroke-width="1.2" fill="none" marker-end="url(#arr)" />
-                        <path d="M140 110 L208 150" stroke="#7ab89e" stroke-width="1.2" fill="none" marker-end="url(#arr)" />
-                        <path d="M380 160 L448 150" stroke="#7ab89e" stroke-width="1.2" fill="none" marker-end="url(#arr)" />
-                    </g>
-                </svg>
-                <figcaption>Midlertidig workshop-arkitektur. Skrøbelig, men den gjorde det muligt at brugerteste AI-assistenten som koncept.</figcaption>
-            </figure>
-
-            <div class="tradeoffs">
-                <div class="tradeoff">
-                    <div class="tradeoff-head">Lokal server</div>
-                    <p>Svartiden faldt fra <strong>90 til 17 sek.</strong> på CPU med en mindre model og en
-                        flersproget embedding. Men AI-løsningen måtte ikke ligge på regionens server.</p>
-                </div>
-                <div class="tradeoff">
-                    <div class="tradeoff-head">Cloud-API (Mistral)</div>
-                    <p>Markant hurtigere og europæisk, men brugernes spørgsmål forlader enheden. Det er et sikkerhedsspørgsmål, som
-                        organisationen skulle tage stilling til.</p>
-                </div>
-                <div class="tradeoff">
-                    <div class="tradeoff-head">I browseren (WebGPU)</div>
-                    <p>Ingen server, og intet forlader enheden. Kravet er en model, der er lille nok til at downloade,
-                        kompatibel med WebGPU og god til dansk på én gang.</p>
-                </div>
-            </div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- AI benchmark -->
-        <section class="case-section" aria-labelledby="ai">
-            <div class="section-label" id="ai">AI-assistent · RAG · WebGPU</div>
-            <h2 class="section-title">22 modeller testet <em>i browseren</em></h2>
-            <div class="two-col">
-                <div>
-                    <p class="body-text">
-                        For at undgå hallucinationer i et sundhedsprodukt designede jeg en <strong>"quote mode"</strong>.
-                        Appens egen søgning finder de 10 mest relevante sætninger, og modellen returnerer kun
-                        numrene på de 1–3 bedste. Appen viser sætningerne ordret, så modellen kan ikke opfinde
-                        indhold.
-                    </p>
-                    <p class="body-text">
-                        Hver model blev testet i en frisk browser på en almindelig laptop: hastighed efter warm-up og
-                        kvalitet på 10 realistiske spørgsmål fra patienter og pårørende, scoret mod en
-                        svarnøgle. Afgørende: alle modeller blev målt mod en <strong>baseline uden AI</strong>. En model er
-                        kun sin download værd, hvis den tydeligt slår søgningen alene.
-                    </p>
-                </div>
-                <div class="stat-col">
-                    <div class="stat">
-                        <div class="stat-num">0,80 <span>vs 0,43</span></div>
-                        <div class="stat-label">Bedste model (Qwen3.5 2B via WebLLM) mod søgning alene</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-num">77,5 s <span>→ 3,2 s</span></div>
-                        <div class="stat-label">Samme model, to runtimes (transformers.js vs. WebLLM). Runtimen betød mere end modellen.</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-num">≈ 1 GB</div>
-                        <div class="stat-label">Under 1 GB scorede ingen model mere end 0,13 over søgningen alene</div>
+                    <div class="prose">
+                        <p>
+                            Jeg samarbejder med en sygeplejerske og forsker, IT-afdelingens webudvikler og data scientist,
+                            en psykolog, en hospitalspræst og projektledelsen. Meget af arbejdet handler om at
+                            <strong>oversætte</strong>: designvalg til folk, der tænker i patientforløb, og tekniske
+                            begrænsninger til folk, der tænker i forskning.
+                        </p>
+                        <blockquote class="quote">
+                            Beslutningen om ikke at gå videre med AI-assistenten blev truffet på et grundlag, som både
+                            de kliniske og de tekniske kolleger kunne forstå. AI-delen forsvandt ikke bare.
+                        </blockquote>
                     </div>
                 </div>
             </div>
-
-            <BenchmarkChart />
-
-            <p class="body-text note">
-                <strong>Beslutning:</strong> Sammen med min leder valgte jeg ikke at færdigudvikle AI-assistenten i
-                praktikperioden. Den kom til proof of concept-niveau. Til gengæld efterlod jeg en
-                modelrapport med en klar anbefaling, så projektet kan tage beslutningen videre på et oplyst grundlag.
-            </p>
         </section>
 
-        <hr class="divider">
+        <!-- 4 Accessibility -->
+        <section class="band band--thicket band--course" aria-labelledby="wcag">
+            <div class="band__inner">
+                <PostHeading num="4" label="Tilgængelighed · WCAG" id="wcag">Mange små beslutninger, hele vejen</PostHeading>
+                <ul class="a11y">
+                    <li v-for="a in a11y" :key="a.k" class="a11y__card card">
+                        <p class="a11y__key">{{ a.k }}</p>
+                        <p class="a11y__text">{{ a.v }}</p>
+                    </li>
+                </ul>
+                <p class="note card">
+                    Indbygget oplæsning blev overvejet og fravalgt. De brugere, der har mest brug for det, har allerede
+                    deres egne værktøjer eller browserens oplæsning. <strong>Ærlig begrænsning:</strong> løsningen er
+                    ikke testet med brugere af hjælpemidler.
+                </p>
+            </div>
+        </section>
 
-        <!-- Learnings -->
-        <section class="case-section" aria-labelledby="laering">
-            <div class="section-label" id="laering">Læring</div>
-            <h2 class="section-title">Hvad jeg tager med <em>videre</em></h2>
-            <ul class="learnings">
-                <li v-for="l in learnings" :key="l">{{ l }}</li>
-            </ul>
-            <div class="case-links case-links--end">
-                <RouterLink :to="{ path: '/', hash: '#projekter' }" class="btn btn--ghost">← Flere cases</RouterLink>
-                <RouterLink :to="{ path: '/', hash: '#kontakt' }" class="btn">Tag kontakt</RouterLink>
+        <!-- 5 Architecture -->
+        <section class="band band--paper band--course" aria-labelledby="arkitektur">
+            <div class="band__inner">
+                <PostHeading num="5" label="Arkitektur og tekniske valg" id="arkitektur">Hvor må AI'en køre?</PostHeading>
+                <div class="prose">
+                    <p>
+                        Proof of concept'et var en RAG-løsning: en flersproget embedding-model, der forstår dansk og
+                        søger i ChromaDB, og en lokal sprogmodel via Ollama, der formulerer svaret. Workshoppen skulle
+                        foregå online med kort varsel, så jeg delte løsningen op.
+                    </p>
+                </div>
+
+                <figure class="arch card">
+                    <div class="arch__scroll">
+                        <svg viewBox="0 0 720 200" role="img" aria-labelledby="arch-title arch-desc">
+                            <title id="arch-title">Arkitektur for proof of concept</title>
+                            <desc id="arch-desc">Brugerens browser henter frontend fra Cloudflare Pages. AI-spørgsmål går via en
+                                Cloudflare Tunnel til en lokal Python-backend med Ollama og ChromaDB.</desc>
+                            <defs>
+                                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M0 0L10 5L0 10z" fill="#A0307F" />
+                                </marker>
+                            </defs>
+                            <g font-family="Atkinson Hyperlegible Mono, monospace" font-size="13">
+                                <rect x="10" y="70" width="130" height="60" rx="10" fill="#E6EBDC" stroke="#3B6B47" stroke-width="1.5" />
+                                <text x="75" y="97" text-anchor="middle" fill="#17231B" font-weight="700">Bruger</text>
+                                <text x="75" y="115" text-anchor="middle" fill="#46544A" font-size="11">browser / mobil</text>
+
+                                <rect x="205" y="10" width="180" height="60" rx="10" fill="#E6EBDC" stroke="#3B6B47" stroke-width="1.5" />
+                                <text x="295" y="37" text-anchor="middle" fill="#17231B" font-weight="700">Cloudflare Pages</text>
+                                <text x="295" y="55" text-anchor="middle" fill="#46544A" font-size="11">Vue-frontend · CI fra GitHub</text>
+
+                                <rect x="205" y="130" width="180" height="60" rx="10" fill="#E6EBDC" stroke="#3B6B47" stroke-width="1.5" stroke-dasharray="5 4" />
+                                <text x="295" y="157" text-anchor="middle" fill="#17231B" font-weight="700">Cloudflare Tunnel</text>
+                                <text x="295" y="175" text-anchor="middle" fill="#46544A" font-size="11">ny URL ved hver start</text>
+
+                                <rect x="450" y="110" width="260" height="80" rx="10" fill="#E6EBDC" stroke="#3B6B47" stroke-width="1.5" />
+                                <text x="580" y="135" text-anchor="middle" fill="#17231B" font-weight="700">Lokal Python-backend</text>
+                                <text x="580" y="155" text-anchor="middle" fill="#46544A" font-size="11">Ollama (Gemma 3 4B) · generering</text>
+                                <text x="580" y="172" text-anchor="middle" fill="#46544A" font-size="11">ChromaDB + flersproget embedding</text>
+
+                                <path d="M140 90 L203 50" stroke="#A0307F" stroke-width="2" fill="none" marker-end="url(#arr)" />
+                                <path d="M140 110 L203 150" stroke="#A0307F" stroke-width="2" fill="none" marker-end="url(#arr)" />
+                                <path d="M385 160 L448 150" stroke="#A0307F" stroke-width="2" fill="none" marker-end="url(#arr)" />
+                            </g>
+                        </svg>
+                    </div>
+                    <figcaption>Midlertidig workshop-arkitektur. Skrøbelig, men den gjorde det muligt at brugerteste AI-assistenten som koncept.</figcaption>
+                </figure>
+
+                <ul class="tradeoffs">
+                    <li v-for="t in tradeoffs" :key="t.head" class="tradeoff">
+                        <h3 class="tradeoff__head">{{ t.head }}</h3>
+                        <p>{{ t.text }}</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6 AI benchmark -->
+        <section class="band band--course" aria-labelledby="ai">
+            <div class="band__inner">
+                <PostHeading num="6" label="AI-assistent · RAG · WebGPU" id="ai">22 modeller testet i browseren</PostHeading>
+                <div class="two-col">
+                    <div class="prose">
+                        <p>
+                            For at undgå hallucinationer i et sundhedsprodukt designede jeg en
+                            <strong>"quote mode"</strong>. Appens egen søgning finder de 10 mest relevante sætninger,
+                            og modellen returnerer kun numrene på de 1–3 bedste. Appen viser sætningerne ordret, så
+                            modellen kan ikke opfinde indhold.
+                        </p>
+                        <p>
+                            Hver model blev testet i en frisk browser på en almindelig laptop: hastighed efter warm-up
+                            og kvalitet på 10 realistiske spørgsmål fra patienter og pårørende, scoret mod en
+                            svarnøgle. Afgørende: alle modeller blev målt mod en <strong>baseline uden AI</strong>. En
+                            model er kun sin download værd, hvis den tydeligt slår søgningen alene.
+                        </p>
+                    </div>
+                    <ul class="stats">
+                        <li v-for="st in stats" :key="st.num" class="stat card">
+                            <p class="stat__num">{{ st.num }} <span v-if="st.sub">{{ st.sub }}</span></p>
+                            <p class="stat__label">{{ st.label }}</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <BenchmarkChart />
+
+                <p class="note card">
+                    <strong>Beslutning:</strong> Sammen med min leder valgte jeg ikke at færdigudvikle AI-assistenten
+                    i praktikperioden. Den kom til proof of concept-niveau. Til gengæld efterlod jeg en modelrapport med
+                    en klar anbefaling, så projektet kan tage beslutningen videre på et oplyst grundlag.
+                </p>
+            </div>
+        </section>
+
+        <!-- 7 Learnings -->
+        <section class="band band--paper band--course" aria-labelledby="laering">
+            <div class="band__inner">
+                <PostHeading num="7" label="Læring" id="laering">Hvad jeg tager med videre</PostHeading>
+                <ul class="learnings prose">
+                    <li v-for="l in learnings" :key="l">{{ l }}</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Finish -->
+        <section class="band band--course band--course-finish" aria-labelledby="maal">
+            <div class="band__inner">
+                <PostHeading kind="finish" label="Mål" id="maal">Tak fordi du læste med</PostHeading>
+                <div class="actions">
+                    <RouterLink :to="{ path: '/', hash: '#projekter' }" class="btn btn--ghost">← Flere cases</RouterLink>
+                    <RouterLink :to="{ path: '/', hash: '#kontakt' }" class="btn">Tag kontakt</RouterLink>
+                </div>
             </div>
         </section>
     </article>
@@ -295,311 +324,323 @@ const learnings = [
 
 <style scoped>
 .case-hero {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 9rem 4rem 4rem;
-
-    @media (max-width: 1024px) { padding: 8rem 2.5rem 3rem; }
-    @media (max-width: 640px) { padding: 7rem 1.5rem 2.5rem; }
+    overflow: hidden;
 }
 
-.back-link {
-    display: inline-flex;
+.case-hero__inner {
+    padding-top: 8rem;
+}
+
+.case-hero__start {
+    position: absolute;
+    top: 8.05rem;
+    left: var(--pad);
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .case-hero__start { display: block; }
+}
+
+.back {
+    margin-bottom: 1.25rem;
+}
+
+.case-hero__label {
+    color: var(--overprint);
+    margin-bottom: 0.75rem;
+}
+
+.case-hero__title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--pine);
+    max-width: 18ch;
+    margin-bottom: 1.5rem;
+}
+
+.case-hero .lead {
+    margin-bottom: 2rem;
+}
+
+.screens {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 3.5rem;
+    --phone-w: clamp(170px, 22vw, 230px);
+}
+
+/* On small screens: swipe sideways instead of stacking three tall phones */
+@media (max-width: 760px) {
+    .screens {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: calc(-1 * var(--pad));
+        padding: 0 var(--pad) 2.5rem;
+    }
+
+    .screens__item { scroll-snap-align: center; }
+}
+
+.screens__item {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    min-height: 44px;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    margin-bottom: 1.5rem;
-    transition: color 0.2s;
-
-    &:hover { color: var(--gold); }
+    gap: 0.75rem;
 }
 
-.case-title {
-    font-family: var(--serif);
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1.05;
-    color: var(--cream);
-    margin-bottom: 1.5rem;
-
-    em { font-style: italic; color: var(--gold); }
-}
-
-.case-lead {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    font-weight: 300;
-    line-height: 1.8;
-    max-width: 640px;
-    margin-bottom: 2.5rem;
-}
-
-.case-links {
+.actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-
-    &.case-links--end { margin-top: 3rem; }
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.7rem 1.6rem;
-    border-radius: 2px;
-    background: var(--gold);
-    color: var(--dark);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    border: 1px solid var(--gold);
-    transition: background 0.2s, color 0.2s;
-
-    &:hover { background: var(--gold-light); }
-
-    &.btn--ghost {
-        background: transparent;
-        color: var(--gold-light);
-
-        &:hover { background: rgba(215, 151, 6, 0.1); }
-    }
+    gap: 0.75rem;
 }
 
 .two-col {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3rem;
     align-items: start;
-
-    @media (max-width: 900px) {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
 }
 
-.fact-box {
-    padding: 1.5rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius-lg);
-    background: var(--dark2);
+@media (max-width: 960px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* facts */
+.facts {
+    padding: 0.5rem 1.5rem 1.5rem;
+    background: var(--ground);
 }
 
 .fact {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid rgba(255, 243, 198, 0.06);
-
-    dt {
-        font-family: var(--mono);
-        font-size: 0.7rem;
-        color: var(--gold);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-    }
-
-    dd { color: var(--cream); font-size: 0.9rem; }
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.fact-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+.fact dd {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.facts__stack {
+    list-style: none;
     margin-top: 1.25rem;
 }
 
+/* timeline */
 .timeline {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    margin-top: 1rem;
-
-    @media (max-width: 768px) { grid-template-columns: 1fr; }
+    gap: 1rem;
 }
 
-.timeline-item {
+@media (max-width: 760px) {
+    .timeline { grid-template-columns: 1fr; }
+}
+
+.timeline__item {
     display: flex;
     gap: 1rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius);
-    background: rgba(255, 243, 198, 0.02);
+    padding: 1.25rem 1.4rem;
 }
 
-.timeline-num {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--gold);
-    padding-top: 0.15rem;
+.timeline__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 2.5px solid var(--overprint);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--overprint);
 }
 
-.timeline-phase {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--cream);
-    margin-bottom: 0.25rem;
+.timeline__phase {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--pine);
+    margin-bottom: 0.2rem;
 }
 
-.timeline-text {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    font-weight: 300;
+.timeline__text {
+    font-size: 1rem;
+    color: var(--ink-soft);
 }
 
+/* quote */
 .quote {
     margin-top: 1.5rem;
     padding: 1.25rem 1.5rem;
-    border-left: 2px solid var(--gold);
-    background: rgba(215, 151, 6, 0.05);
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--cream);
-    line-height: 1.5;
+    border-left: 4px solid var(--overprint);
+    background: var(--ground);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--pine);
 }
 
-.a11y-grid {
+/* accessibility */
+.a11y {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    margin: 1rem 0 2rem;
-
-    @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 480px) { grid-template-columns: 1fr; }
 }
 
-.a11y-card {
-    padding: 1.25rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius-lg);
-    background: var(--dark2);
-
-    p {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        line-height: 1.65;
-        font-weight: 300;
-    }
+@media (max-width: 1024px) {
+    .a11y { grid-template-columns: repeat(2, 1fr); }
 }
 
-.a11y-key {
-    font-family: var(--serif);
-    font-size: 2rem;
-    color: var(--gold);
+@media (max-width: 480px) {
+    .a11y { grid-template-columns: 1fr; }
+}
+
+.a11y__card {
+    padding: 1.4rem;
+}
+
+.a11y__key {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 2.1rem;
     line-height: 1.1;
+    color: var(--moss);
     margin-bottom: 0.5rem;
+}
+
+.a11y__text {
+    font-size: 1rem;
+    color: var(--ink-soft);
 }
 
 .note {
-    padding: 1rem 1.25rem;
-    border: 1px dashed rgba(255, 243, 198, 0.15);
-    border-radius: var(--radius);
     margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 80ch;
 }
 
+.note strong {
+    color: var(--ink);
+}
+
+/* architecture */
 .arch {
     margin: 2rem 0;
     padding: 1.5rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius-lg);
-    background: var(--dark2);
+    background: var(--ground);
+}
+
+.arch__scroll {
     overflow-x: auto;
+}
 
-    svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.arch svg {
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+}
 
-    figcaption {
-        margin-top: 1rem;
-        font-size: 0.8rem;
-        color: var(--text-muted);
-    }
+.arch figcaption {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
 }
 
 .tradeoffs {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
+}
 
-    @media (max-width: 900px) { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+    .tradeoffs { grid-template-columns: 1fr; }
 }
 
 .tradeoff {
-    padding: 1.25rem;
-    border-top: 2px solid rgba(215, 151, 6, 0.5);
-    background: rgba(255, 243, 198, 0.02);
-
-    p {
-        font-size: 0.875rem;
-        color: var(--text-muted);
-        line-height: 1.7;
-        font-weight: 300;
-
-        strong { color: var(--cream); font-weight: 500; }
-    }
+    padding: 1.25rem 1.4rem;
+    border-top: 4px solid var(--moss);
+    background: var(--ground);
+    border-radius: 0 0 var(--radius) var(--radius);
 }
 
-.tradeoff-head {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--gold-light);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+.tradeoff__head {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--pine);
+    margin-bottom: 0.4rem;
 }
 
-.stat-col {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.tradeoff p {
+    font-size: 1rem;
+    color: var(--ink-soft);
 }
 
-.stat {
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius);
-    background: var(--dark2);
-}
-
-.stat-num {
-    font-family: var(--serif);
-    font-size: 1.9rem;
-    color: var(--cream);
-    line-height: 1.1;
-
-    span { font-size: 1rem; color: var(--text-muted); }
-}
-
-.stat-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 0.3rem;
-    line-height: 1.5;
-}
-
-.learnings {
+/* stats */
+.stats {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    max-width: 760px;
+    gap: 0.85rem;
+}
 
-    li {
-        position: relative;
-        padding-left: 1.75rem;
-        color: var(--text-muted);
-        line-height: 1.75;
+.stat {
+    padding: 1.1rem 1.35rem;
+}
 
-        &::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.8rem;
-            width: 1rem;
-            height: 1px;
-            background: var(--gold);
-        }
-    }
+.stat__num {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--pine);
+}
+
+.stat__num span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.stat__label {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-top: 0.25rem;
+}
+
+/* learnings */
+.learnings {
+    list-style: none;
+}
+
+.learnings li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.9rem;
+}
+
+.learnings li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2.5px solid var(--overprint);
+    border-radius: 50%;
 }
 </style>

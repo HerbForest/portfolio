@@ -93,13 +93,13 @@ const active = ref(null)
 
 <style scoped>
 .chart {
-    --hi: #C28604;
-    --base: #5f8f7c;
+    --hi: #A0307F;
+    --base: #6B8F5E;
     --label-w: 11rem;
     margin: 2rem 0 0;
     padding: 1.5rem;
-    background: var(--dark2);
-    border: 1px solid rgba(255, 243, 198, 0.08);
+    background: var(--paper);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
 
     @media (max-width: 640px) {
@@ -109,18 +109,20 @@ const active = ref(null)
 }
 
 .chart-title {
-    font-family: var(--serif);
-    font-size: 1.25rem;
-    color: var(--cream);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--pine);
     line-height: 1.3;
     margin-bottom: 1rem;
 }
 
 .chart-sub {
     display: block;
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
     margin-top: 0.25rem;
 }
 
@@ -128,8 +130,8 @@ const active = ref(null)
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
     margin-bottom: 1.75rem;
 }
 
@@ -149,7 +151,7 @@ const active = ref(null)
     &.swatch--line {
         width: 0;
         height: 12px;
-        border-left: 1px dashed var(--cream);
+        border-left: 2px dashed var(--ink);
         border-radius: 0;
     }
 }
@@ -181,16 +183,17 @@ const active = ref(null)
     top: 0;
     bottom: 0;
     width: 0;
-    border-left: 1px dashed rgba(255, 243, 198, 0.55);
+    border-left: 2px dashed var(--ink);
+    opacity: 0.6;
 }
 
 .baseline-label {
     position: absolute;
     top: -0.2rem;
     left: 0.35rem;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink);
     white-space: nowrap;
 }
 
@@ -208,14 +211,14 @@ const active = ref(null)
     outline: none;
 
     &:focus-visible {
-        box-shadow: 0 0 0 2px var(--gold-light);
+        box-shadow: 0 0 0 3px var(--overprint);
     }
 }
 
 .row-label {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink);
     text-align: right;
     white-space: nowrap;
     overflow: hidden;
@@ -224,7 +227,7 @@ const active = ref(null)
 
 .track {
     position: relative;
-    height: 14px;
+    height: 16px;
 }
 
 .bar {
@@ -237,16 +240,17 @@ const active = ref(null)
     transition: filter 0.15s;
 
     &.bar--hi { background: var(--hi); }
-    &.bar--active { filter: brightness(1.25); }
+    &.bar--active { filter: brightness(0.85); }
 }
 
 .value {
     position: absolute;
     top: 50%;
     transform: translate(0.4rem, -50%);
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--cream);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--ink);
 }
 
 .tooltip {
@@ -254,19 +258,19 @@ const active = ref(null)
     bottom: calc(100% + 6px);
     transform: translateX(-50%);
     z-index: 2;
-    background: var(--dark);
-    border: 1px solid rgba(255, 243, 198, 0.2);
+    background: var(--pine);
+    border: 1px solid var(--pine);
     border-radius: var(--radius);
     padding: 0.4rem 0.6rem;
-    font-size: 0.72rem;
-    color: var(--text-muted);
+    font-size: 0.85rem;
+    color: var(--on-pine-soft);
     white-space: nowrap;
     pointer-events: none;
 
     strong {
         display: block;
-        color: var(--cream);
-        font-weight: 500;
+        color: var(--on-pine);
+        font-weight: 700;
     }
 }
 
@@ -277,28 +281,29 @@ const active = ref(null)
 .ticks {
     position: relative;
     height: 1rem;
-    border-top: 1px solid rgba(255, 243, 198, 0.15);
+    border-top: 1px solid var(--line);
 }
 
 .tick {
     position: absolute;
     top: 0.2rem;
     transform: translateX(-50%);
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
 }
 
 .table-view {
     margin-top: 1.25rem;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
 
     summary {
         cursor: pointer;
-        font-family: var(--mono);
-        font-size: 0.75rem;
-        color: var(--gold-light);
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--pine);
         min-height: 44px;
         display: flex;
         align-items: center;
@@ -314,21 +319,20 @@ const active = ref(null)
     td {
         text-align: left;
         padding: 0.35rem 0.5rem;
-        border-bottom: 1px solid rgba(255, 243, 198, 0.06);
+        border-bottom: 1px solid var(--line);
         font-weight: 400;
     }
 
     thead th {
-        color: var(--cream);
-        font-family: var(--mono);
-        font-size: 0.7rem;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
     }
 }
 
 .chart-source {
     margin-top: 0.75rem;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    opacity: 0.85;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
 }
 </style>

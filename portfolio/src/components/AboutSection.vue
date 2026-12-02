@@ -1,112 +1,122 @@
 <script setup>
+import PostHeading from '@/components/map/PostHeading.vue'
+
 const stack = [
-    { label: 'Frontend', name: ['Vue 3', 'React', 'Vue Router', 'SCSS / BEM'] },
-    { label: 'Backend', name: ['Node.js', 'Python', 'REST APIs'] },
-    { label: 'Databaser', name: ['PostgreSQL / PostGIS', 'InfluxDB', 'Firestore', 'SQLite', 'ChromaDB'] },
-    { label: 'AI', name: ['Ollama', 'RAG', 'WebLLM', 'transformers.js', 'Mistral API'] },
-    { label: 'Design', name: ['Figma', 'Design tokens', 'WCAG'] },
-    { label: 'DevOps', name: ['Git', 'GitHub Actions', 'Cloudflare Pages', 'Firebase'] },
+    { label: 'Frontend', items: ['Vue 3', 'React', 'Vue Router', 'SCSS / BEM'] },
+    { label: 'Backend', items: ['Node.js', 'Python', 'REST APIs'] },
+    { label: 'Databaser', items: ['PostgreSQL / PostGIS', 'InfluxDB', 'Firestore', 'SQLite', 'ChromaDB'] },
+    { label: 'AI', items: ['Ollama', 'RAG', 'WebLLM', 'transformers.js', 'Mistral API'] },
+    { label: 'Design', items: ['Figma', 'Design tokens', 'WCAG'] },
+    { label: 'Drift', items: ['Git', 'GitHub Actions', 'Cloudflare', 'Firebase'] },
 ]
 </script>
 
 <template>
-    <section id="about">
-        <div class="about-grid">
-            <div>
-                <div class="section-label">Om mig</div>
-                <h2 class="section-title">Fra brugerbehov<br><em>til arkitektur.</em></h2>
-                <p class="body-text">
-                    Jeg er ved at afslutte min <strong>professionsbachelor i webudvikling</strong>. I min praktik på
-                    <strong>Odense Universitetshospital</strong> designede og udviklede jeg en støtteapplikation til
-                    patienter med metastatisk brystkræft og deres pårørende. Det var en del af det EU-finansierede
-                    forskningsprojekt PREMIO COLLAB, og jeg tog den fra wireframes og workshops til en hostet webapp.
-                </p>
-                <p class="body-text">
-                    Jeg vælger teknologi ud fra krav, ikke vane. I praktikken handlede det om, hvor en AI-model
-                    må køre: på server, via API eller i brugerens browser. I mit bachelorprojekt arbejder jeg med
-                    <strong>databasearkitektur til kritisk infrastruktur</strong>, hvor PostgreSQL/PostGIS til
-                    geodata og InfluxDB til tidsserier vurderes op mod hinanden.
-                </p>
-                <p class="body-text">
-                    Jeg trives i krydsfeltet mellem design, frontend og backend og med at
-                    <strong>oversætte mellem fagligheder</strong>, fx mellem klinikere, IT-afdeling og brugere.
-                </p>
-            </div>
+    <section id="about" class="band band--paper band--course">
+        <div class="band__inner">
+            <PostHeading num="1" label="Om mig">Fra brugerbehov til arkitektur</PostHeading>
 
-            <div>
-                <div class="section-label">Stack & Teknologier</div>
-                <div class="stack-grid">
-                    <div class="stack-item" v-for="item in stack" :key="item.label">
-                        <div class="stack-item-label">{{ item.label }}</div>
-                        <div class="stack-item-name">
-                            <span class="stack-tag" v-for="n in item.name" :key="n">{{ n }}</span>
-                        </div>
-                    </div>
+            <div class="about">
+                <ul class="facts abe-1">
+                    <li><strong>Professionsbachelor</strong> i webudvikling, afslutter nu</li>
+                    <li><strong>Webudvikler i studiejob</strong> i PREMIO COLLAB på Odense Universitetshospital</li>
+                    <li><strong>Bachelor:</strong> databasearkitektur til kritisk infrastruktur</li>
+                    <li><strong>Styrke:</strong> oversætter mellem brugere, klinikere og IT</li>
+                </ul>
+                <div class="prose abe-2">
+                    <p>
+                        Jeg er ved at afslutte min <strong>professionsbachelor i webudvikling</strong> og arbejder ved
+                        siden af som <strong>webudvikler i PREMIO COLLAB</strong> på Odense Universitetshospital. Det er et
+                        EU-finansieret forskningsprojekt om metastatisk brystkræft. Her har jeg designet og udviklet en
+                        støtteapp til patienter og pårørende, fra de første wireframes til en hostet webapp.
+                    </p>
+                    <p>
+                        Jeg vælger teknologi ud fra krav, ikke vane. I projektet handlede det om, hvor en AI-model må køre:
+                        på en server, via et API eller i brugerens browser. I mit bachelorprojekt arbejder jeg med
+                        <strong>databasearkitektur til kritisk infrastruktur</strong>, hvor PostgreSQL/PostGIS til geodata
+                        og InfluxDB til tidsserier vurderes op mod hinanden.
+                    </p>
+                    <p>
+                        Jeg trives i krydsfeltet mellem design, frontend og backend og med at
+                        <strong>oversætte mellem fagligheder</strong>, fx mellem klinikere, IT-afdeling og brugere.
+                    </p>
                 </div>
+
+                <dl class="stack card" aria-label="Stack og teknologier">
+                    <div v-for="group in stack" :key="group.label" class="stack__row">
+                        <dt class="label">{{ group.label }}</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li v-for="item in group.items" :key="item" class="chip">{{ item }}</li>
+                            </ul>
+                        </dd>
+                    </div>
+                </dl>
             </div>
         </div>
     </section>
 </template>
 
 <style scoped>
-.about-grid {
+.about {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
     align-items: start;
-
-    @media (max-width: 1024px) {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
 }
 
-.stack-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-
-    @media (max-width: 480px) {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 1024px) {
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-.stack-item {
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius);
-    background: rgba(255, 243, 198, 0.02);
-    transition: border-color 0.2s, background 0.2s;
-
-    &:hover {
-        border-color: rgba(215, 151, 6, 0.3);
-        background: rgba(215, 151, 6, 0.04);
-    }
-}
-
-.stack-item-label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    margin-bottom: 0.4rem;
-}
-
-.stack-item-name {
+.facts {
+    list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    align-items: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 1.2rem;
 }
 
-.stack-tag {
-    font-size: 0.8rem;
-    font-family: var(--mono);
-    padding: 0.15rem 0.5rem;
-    border-radius: 2px;
-    background: rgba(215, 151, 6, 0.08);
-    border: 1px solid rgba(215, 151, 6, 0.2);
-    color: var(--gold-light);
+.facts li {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 0.95rem;
+    height: 0.95rem;
+    border: 2.5px solid var(--overprint);
+    border-radius: 50%;
+}
+
+.facts strong {
+    color: var(--pine);
+}
+
+.stack {
+    padding: 0.5rem 1.5rem;
+    background: var(--ground);
+}
+
+.stack__row {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.stack__row:last-child {
+    border-bottom: none;
+}
+
+.stack__row dt {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.stack ul {
+    list-style: none;
 }
 </style>

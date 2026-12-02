@@ -16,262 +16,120 @@ const sites = [
 const showAll = ref(false)
 const visibleSites = computed(() => (showAll.value ? sites : sites.slice(0, 3)))
 
-function screenshotUrl(url) {
-    return `https://s0.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=640&h=400`
-}
+const screenshotUrl = (url) => `https://s0.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=640&h=400`
+const host = (url) => url.replace('https://www.', '').replace(/\/$/, '')
 </script>
+
 <template>
-    <section id="wordpress">
-        <div class="projects-header">
-            <div>
-                <div class="section-label">WordPress · Klientarbejde</div>
-                <h2 class="section-title section-title--small">Designede & byggede <em>onepagesider</em></h2>
+    <section id="wordpress" class="band band--paper band--course">
+        <div class="band__inner">
+            <div class="wp-head">
+                <div>
+                    <p class="label wp-label">Sidespor · Klientarbejde</p>
+                    <h2 class="wp-title">Onepagers i WordPress</h2>
+                </div>
+                <p class="wp-note">9 live onepagers, fra design og opbygning til lancering.</p>
             </div>
-            <p class="header-note">9 live klientprojekter — design, opbygning og lancering</p>
-        </div>
 
-        <div class="wp-grid">
-            <a v-for="site in visibleSites" :key="site.url" :href="site.url" target="_blank" rel="noopener noreferrer"
-                class="wp-card">
-                <div class="wp-card-top">
-                    <div class="browser-bar">
-                        <span class="browser-dot"></span>
-                        <span class="browser-dot"></span>
-                        <span class="browser-dot"></span>
-                        <span class="browser-url">{{ site.url.replace('https://www.', '') }}</span>
-                    </div>
-                    <div class="wp-preview">
-                        <img :src="screenshotUrl(site.url)" :alt="site.name + ' screenshot'" class="wp-screenshot"
-                            loading="lazy" />
-                        <div class="wp-screenshot-overlay"></div>
-                    </div>
-                </div>
-                <div class="wp-card-body">
-                    <div class="wp-meta">
-                        <span class="pill">WordPress</span>
-                        <span class="pill">{{ site.tld }}</span>
-                    </div>
-                    <div class="wp-card-title">{{ site.name }}</div>
-                    <div class="wp-link">
-                        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        Besøg site
-                    </div>
-                </div>
-            </a>
-        </div>
+            <ul class="wp-grid">
+                <li v-for="site in visibleSites" :key="site.url">
+                    <a :href="site.url" target="_blank" rel="noopener noreferrer" class="wp-card card">
+                        <img :src="screenshotUrl(site.url)" :alt="''" class="wp-shot" loading="lazy" />
+                        <span class="wp-body">
+                            <span class="wp-name">{{ site.name }}</span>
+                            <span class="wp-host">{{ host(site.url) }} ↗</span>
+                            <span class="visually-hidden">(åbner i nyt vindue)</span>
+                        </span>
+                    </a>
+                </li>
+            </ul>
 
-        <div class="wp-more" v-if="sites.length > 3">
-            <button type="button" class="wp-toggle" :aria-expanded="showAll" @click="showAll = !showAll">
+            <button type="button" class="btn btn--ghost wp-toggle" :aria-expanded="showAll" @click="showAll = !showAll">
                 {{ showAll ? 'Vis færre' : 'Vis alle ' + sites.length }}
             </button>
         </div>
     </section>
 </template>
 
-
 <style scoped>
-.section-title--small {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-}
-
-.wp-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
-}
-
-.wp-toggle {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    color: var(--gold-light);
-    background: rgba(215, 151, 6, 0.05);
-    border: 1px solid rgba(215, 151, 6, 0.35);
-    border-radius: 2px;
-    padding: 0.7rem 1.5rem;
-    min-height: 44px;
-    cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
-
-    &:hover {
-        background: rgba(215, 151, 6, 0.12);
-        border-color: var(--gold);
-    }
-}
-
-section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6rem 4rem;
-}
-
-.projects-header {
+.wp-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 3rem;
-
-    @media (max-width: 640px) {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-    }
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
 }
 
-.header-note {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    max-width: 260px;
-    text-align: right;
-    line-height: 1.6;
+.wp-label {
+    margin-bottom: 0.35rem;
+}
+
+.wp-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--pine);
+}
+
+.wp-note {
+    font-size: 1rem;
+    color: var(--ink-soft);
 }
 
 .wp-grid {
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
 
-    @media (max-width: 1024px) {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media (max-width: 900px) {
+    .wp-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
-    @media (max-width: 540px) {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 540px) {
+    .wp-grid { grid-template-columns: 1fr; }
 }
 
 .wp-card {
-    border: 1px solid rgba(255, 243, 198, 0.08);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--dark2);
-    transition: border-color 0.25s, transform 0.2s;
     display: flex;
     flex-direction: column;
-    cursor: pointer;
-
-    &:hover {
-        border-color: rgba(215, 151, 6, 0.3);
-        transform: translateY(-3px);
-
-        .wp-screenshot-overlay {
-            opacity: 0;
-        }
-
-        .wp-link {
-            color: var(--gold);
-        }
-    }
-}
-
-.wp-card-top {
-    display: flex;
-    flex-direction: column;
-}
-
-.browser-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 0.85rem;
-    background: rgba(9, 48, 40, 0.8);
-    border-bottom: 1px solid rgba(255, 243, 198, 0.05);
-    flex-shrink: 0;
-}
-
-.browser-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 243, 198, 0.15);
-    flex-shrink: 0;
-
-    &:nth-child(1) {
-        background: rgba(255, 96, 92, 0.5);
-    }
-
-    &:nth-child(2) {
-        background: rgba(255, 189, 46, 0.5);
-    }
-
-    &:nth-child(3) {
-        background: rgba(40, 201, 64, 0.5);
-    }
-}
-
-.browser-url {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 0.03em;
-    margin-left: 0.3rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    opacity: 0.7;
-}
-
-.wp-preview {
-    height: 120px;
-    position: relative;
-    overflow: hidden;
-    background: var(--dark3);
-}
-
-.wp-screenshot {
-    width: 100%;
     height: 100%;
+    overflow: hidden;
+    text-decoration: none;
+    background: var(--ground);
+    transition: box-shadow 0.2s;
+}
+
+.wp-card:hover {
+    box-shadow: 0 10px 24px -14px rgba(30, 58, 43, 0.35);
+}
+
+.wp-shot {
+    width: 100%;
+    height: 130px;
     object-fit: cover;
     object-position: top;
-    display: block;
+    border-bottom: 1px solid var(--line);
+    background: var(--thicket);
 }
 
-.wp-screenshot-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 50%, rgba(13, 63, 53, 0.4) 100%);
-    transition: opacity 0.3s;
-}
-
-.wp-card-body {
-    padding: 1rem 1.25rem 1.25rem;
+.wp-body {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    flex: 1;
+    padding: 0.9rem 1.1rem 1rem;
 }
 
-.wp-meta {
-    display: flex;
-    gap: 0.4rem;
+.wp-name {
+    font-weight: 700;
+    color: var(--pine);
 }
 
-.wp-card-title {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--cream);
-    line-height: 1.2;
-}
-
-.wp-link {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: auto;
-    transition: color 0.2s;
-
-    svg {
-        width: 11px;
-        height: 11px;
-    }
+.wp-host {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
 }
 </style>

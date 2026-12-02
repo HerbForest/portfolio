@@ -1,183 +1,143 @@
-<template>
-  <div class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true">
-      <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFF3C6" stroke-width="0.5"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid)"/>
-        <circle cx="900" cy="200" r="300" fill="none" stroke="#D79706" stroke-width="0.5" opacity="0.3"/>
-        <circle cx="900" cy="200" r="200" fill="none" stroke="#D79706" stroke-width="0.5" opacity="0.2"/>
-        <circle cx="150" cy="600" r="200" fill="none" stroke="#D79706" stroke-width="0.5" opacity="0.15"/>
-      </svg>
-    </div>
-
-    <div class="hero-inner">
-      <div class="hero-eyebrow">Søger fuldtidsstilling — Fullstack / Webudvikler</div>
-      <h1 class="hero-name">
-        Valdemar<br>
-        <em>Fullstack Developer</em>
-      </h1>
-      <p class="hero-subtitle">
-        Professionsbachelor i webudvikling med fokus på arkitektur og datavalg. Jeg tager et produkt
-        fra brugerworkshop til hostet løsning, med <strong>Vue / React</strong>,
-        <strong>PostgreSQL / PostGIS</strong> og <strong>AI (RAG og lokale LLM'er)</strong>.
-      </p>
-      <div class="hero-tags">
-        <span class="tag" v-for="tag in tags" :key="tag">{{ tag }}</span>
-      </div>
-      <a href="#kontakt" class="hero-cta">
-        Tag kontakt
-        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-
-    <div class="scroll-hint" aria-hidden="true">
-      <span>scroll</span>
-      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-  </div>
-</template>
-
 <script setup>
-const tags = ['Vue 3', 'React', 'PostgreSQL / PostGIS', 'InfluxDB', 'Python', 'RAG / LLM', 'Figma', 'WCAG', 'Cloudflare / CI-CD']
+import ContourLines from '@/components/map/ContourLines.vue'
+import MonkeySwitch from '@/components/monkey/MonkeySwitch.vue'
+
+const tags = ['Vue 3', 'React', 'PostgreSQL / PostGIS', 'InfluxDB', 'Python', 'RAG / LLM', 'Figma', 'WCAG']
 </script>
+
+<template>
+    <section class="band band--course band--course-start hero" id="top" style="--course-top: 50%">
+        <ContourLines />
+        <div class="band__inner hero__inner">
+            <span class="hero__start" aria-hidden="true">
+                <svg viewBox="0 0 44 44" width="44" height="44">
+                    <polygon points="22,5 40,37 4,37" fill="var(--ground)" stroke="var(--overprint)" stroke-width="3" stroke-linejoin="round" />
+                </svg>
+            </span>
+
+            <p class="hero__status">
+                <span class="hero__dot" aria-hidden="true"></span>
+                Webudvikler i PREMIO COLLAB · Odense Universitetshospital
+            </p>
+
+            <h1 class="hero__title">Hvilken abe er du i&nbsp;dag?</h1>
+
+            <p class="hero__intro">
+                Hjernen har en abe, der reagerer før den tænker, og en, der tænker før den reagerer.
+                Jeg designer til begge, også her. Vælg, og se siden skifte.
+            </p>
+
+            <MonkeySwitch size="large" class="hero__switch" />
+
+            <p class="lead hero__lead abe-1">
+                <strong>Valdemar, webudvikler.</strong> Jeg bygger apps fra brugerbehov til arkitektur. I dag
+                arbejder jeg i studiejob på Odense Universitetshospital.
+            </p>
+            <p class="lead hero__lead abe-2">
+                Hej, jeg hedder <strong>Valdemar</strong>. Jeg bygger webapplikationer hele vejen fra brugerbehov til
+                arkitektur og vælger teknologi ud fra, hvad løsningen kræver. Lige nu arbejder jeg i studiejob som
+                webudvikler i PREMIO COLLAB, et EU-forskningsprojekt på Odense Universitetshospital, mens jeg skriver
+                bachelor om databasearkitektur til kritisk infrastruktur.
+            </p>
+
+            <div class="hero__actions">
+                <RouterLink :to="{ path: '/', hash: '#projekter' }" class="btn">Se mine cases</RouterLink>
+                <RouterLink :to="{ path: '/', hash: '#kontakt' }" class="btn btn--ghost">Kontakt</RouterLink>
+            </div>
+
+            <ul class="chips hero__tags abe-2" aria-label="Udvalgte teknologier">
+                <li v-for="tag in tags" :key="tag" class="chip">{{ tag }}</li>
+            </ul>
+        </div>
+    </section>
+</template>
 
 <style scoped>
 .hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 8rem;
-  padding-bottom: 4rem;
-  position: relative;
-  max-width: 100%;
+    overflow: hidden;
+    min-height: min(100vh, 900px);
+    display: flex;
+    align-items: center;
 }
 
-.hero-bg {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  z-index: -1;
-  overflow: hidden;
+.hero__inner {
+    width: 100%;
+    padding-top: 7.5rem;
+    padding-bottom: 5.5rem;
+}
 
-  svg {
+.hero__start {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    opacity: 0.07;
-  }
+    top: 50%;
+    left: var(--pad);
+    transform: translateY(-50%);
+    display: none;
 }
 
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--gold);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  &::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--gold);
-  }
+@media (min-width: 900px) {
+    .hero__start { display: block; }
 }
 
-.hero-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 4rem;
-
-  @media (max-width: 1024px) { padding: 0 2.5rem; }
-  @media (max-width: 640px)  { padding: 0 1.5rem; }
+.hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--pine);
+    margin-bottom: 1.5rem;
 }
 
-.hero-name {
-  font-family: var(--serif);
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  line-height: 1.0;
-  letter-spacing: -0.02em;
-  color: var(--cream);
-  margin-bottom: 0.25rem;
-
-  em {
-    font-style: italic;
-    color: var(--gold);
-  }
+.hero__dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--moss);
+    box-shadow: 0 0 0 4px rgba(59, 107, 71, 0.18);
 }
 
-.hero-subtitle {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  font-weight: 300;
-  margin-bottom: 3rem;
-  max-width: 520px;
-  line-height: 1.8;
-
-  strong {
-    color: var(--cream);
-    font-weight: 500;
-  }
+.hero__title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--pine);
+    max-width: 13ch;
+    margin-bottom: 1.25rem;
 }
 
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 3.5rem;
+.hero__intro {
+    font-size: 1.2rem;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin-bottom: 1.5rem;
+    position: relative;
 }
 
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--gold);
-  color: var(--dark);
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 0.85rem 2rem;
-  border-radius: 2px;
-  letter-spacing: 0.04em;
-  transition: background 0.2s, transform 0.15s;
-
-  &:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-  svg { width: 16px; height: 16px; }
+.hero__switch {
+    margin-bottom: 2rem;
+    position: relative;
 }
 
-.scroll-hint {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  animation: bounce 2s ease-in-out infinite;
-
-  svg { width: 14px; opacity: 0.6; }
+.hero__lead {
+    margin-bottom: 2rem;
+    position: relative;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(6px); }
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.hero__tags {
+    list-style: none;
 }
 </style>

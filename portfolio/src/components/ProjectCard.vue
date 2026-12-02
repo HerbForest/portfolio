@@ -1,139 +1,155 @@
-<template>
-  <div class="project-card" :class="{ featured }">
-    <div class="project-visual">
-      <slot name="visual" />
-    </div>
-    <div class="project-body">
-      <div class="project-type">{{ type }}</div>
-      <h3 class="project-title">{{ title }}</h3>
-      <p class="project-desc">{{ desc }}</p>
-      <div class="project-stack">
-        <span class="pill" v-for="tech in stack" :key="tech">{{ tech }}</span>
-      </div>
-      <div class="project-links" v-if="links && links.length">
-        <component v-for="link in links" :key="link.label"
-          :is="isInternal(link.href) ? RouterLink : 'a'"
-          v-bind="isInternal(link.href) ? { to: link.href } : { href: link.href, target: '_blank', rel: 'noopener noreferrer' }"
-          class="link-btn">
-          <svg v-if="link.icon === 'globe'" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M6 1a5 5 0 100 10A5 5 0 006 1zM1.5 6h9M6 1c-1.5 1.8-2 3.8-2 5s.5 3.2 2 5M6 1c1.5 1.8 2 3.8 2 5s-.5 3.2-2 5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-          </svg>
-          <svg v-if="link.icon === 'github'" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M6 1C3.24 1 1 3.24 1 6c0 2.21 1.43 4.09 3.41 4.75.25.05.34-.11.34-.24V9.56C3.34 9.85 3.05 9 3.05 9c-.22-.57-.55-.72-.55-.72-.45-.31.03-.3.03-.3.5.03.76.51.76.51.44.76 1.16.54 1.44.41.04-.32.17-.54.31-.66-1.1-.13-2.26-.55-2.26-2.45 0-.54.19-.98.51-1.33-.05-.13-.22-.63.05-1.31 0 0 .42-.13 1.37.51A4.77 4.77 0 016 3.9c.42.002.85.057 1.25.17.95-.64 1.37-.51 1.37-.51.27.68.1 1.18.05 1.31.32.35.51.79.51 1.33 0 1.91-1.16 2.33-2.27 2.45.18.16.34.46.34.93v1.39c0 .13.09.29.34.24C9.57 10.09 11 8.21 11 6c0-2.76-2.24-5-5-5z" fill="currentColor"/>
-          </svg>
-          <svg v-if="link.icon === 'arrow'" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          {{ link.label }}
-        </component>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup>
 import { RouterLink } from 'vue-router'
 
 const isInternal = (href) => typeof href === 'string' && href.startsWith('/')
 
 defineProps({
-  featured: { type: Boolean, default: false },
-  type: { type: String, required: true },
-  title: { type: String, required: true },
-  desc: { type: String, required: true },
-  stack: { type: Array, default: () => [] },
-  links: { type: Array, default: () => [] },
+    featured: { type: Boolean, default: false },
+    type: { type: String, required: true },
+    title: { type: String, required: true },
+    desc: { type: String, required: true },
+    short: { type: String, default: '' },
+    stack: { type: Array, default: () => [] },
+    links: { type: Array, default: () => [] },
 })
 </script>
 
+<template>
+    <article class="project card" :class="{ 'project--featured': featured }">
+        <div class="project__visual">
+            <slot name="visual" />
+        </div>
+        <div class="project__body">
+            <p class="project__type">{{ type }}</p>
+            <h3 class="project__title">{{ title }}</h3>
+            <p v-if="short" class="project__desc project__desc--short abe-1">{{ short }}</p>
+            <p class="project__desc" :class="{ 'abe-2': short }">{{ desc }}</p>
+            <ul class="chips project__stack abe-2" aria-label="Teknologier">
+                <li class="chip" v-for="tech in stack" :key="tech">{{ tech }}</li>
+            </ul>
+            <div class="project__links" v-if="links.length">
+                <component v-for="link in links" :key="link.label" :is="isInternal(link.href) ? RouterLink : 'a'"
+                    v-bind="isInternal(link.href)
+                        ? { to: link.href }
+                        : { href: link.href, target: '_blank', rel: 'noopener noreferrer' }"
+                    :class="isInternal(link.href) ? 'btn' : 'text-link'">
+                    {{ link.label }}
+                    <span aria-hidden="true">{{ isInternal(link.href) ? '→' : '↗' }}</span>
+                    <span v-if="!isInternal(link.href)" class="visually-hidden">(åbner i nyt vindue)</span>
+                </component>
+            </div>
+        </div>
+    </article>
+</template>
+
 <style scoped>
-.project-card {
-  border: 1px solid rgba(255, 243, 198, 0.08);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--dark2);
-  transition: border-color 0.25s, transform 0.2s;
-
-  &:hover {
-    border-color: rgba(215, 151, 6, 0.3);
-    transform: translateY(-3px);
-  }
-
-  &.featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-    }
-  }
+.project {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, transform 0.2s;
 }
 
-.project-visual {
-  aspect-ratio: 16 / 9;
-  position: relative;
-  overflow: hidden;
-  background: var(--dark3);
+.project:hover {
+    box-shadow: 0 10px 30px -12px rgba(30, 58, 43, 0.25);
+}
 
-  .featured & {
-    aspect-ratio: auto;
-    min-height: 240px;
-  }
+.project__visual {
+    aspect-ratio: 16 / 10;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
 
-  :deep(svg),
-  :deep(img) {
+/* Only a direct image/svg fills the visual; composed visuals (e.g. phone mockups) style themselves */
+.project__visual > :deep(img),
+.project__visual > :deep(svg) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top;
-    display: block;
-  }
 }
 
-.project-body {
-  padding: 1.5rem;
+.project__body {
+    padding: 1.5rem 1.6rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
-.project-type {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--gold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
+.project__type {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+    color: var(--overprint);
+    margin-bottom: 0.5rem;
 }
 
-.project-title {
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  color: var(--cream);
-  margin-bottom: 0.6rem;
-  line-height: 1.2;
+.project__title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--pine);
+    margin-bottom: 0.75rem;
 }
 
-.project-desc {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  font-weight: 300;
-  margin-bottom: 1.25rem;
+.project__desc {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
 }
 
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1.25rem;
+.project__desc--short {
+    font-size: 1.125rem;
+    color: var(--ink);
 }
 
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+.project__stack {
+    list-style: none;
+    margin-bottom: 1.25rem;
 }
 
-.project-links .link-btn {
-  min-height: 44px;
+.project__stack .chip {
+    background: var(--ground);
+}
+
+.project__links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+/* Featured: side by side on wide screens */
+.project--featured {
+    grid-column: 1 / -1;
+}
+
+.project--featured .project__visual {
+    aspect-ratio: auto;
+}
+
+@media (min-width: 900px) {
+    .project--featured {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+    }
+
+    .project--featured .project__visual {
+        aspect-ratio: auto;
+        min-height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--line);
+    }
+
+    .project--featured .project__body {
+        padding: 2.25rem;
+    }
+
+    .project--featured .project__title {
+        font-size: 1.9rem;
+    }
 }
 </style>

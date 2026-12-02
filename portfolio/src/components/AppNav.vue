@@ -1,169 +1,164 @@
 <script setup>
 import { ref } from 'vue'
+import MonkeySwitch from '@/components/monkey/MonkeySwitch.vue'
+
 const menuOpen = ref(false)
 
 const links = [
-    { label: 'Om mig', hash: '#about' },
-    { label: 'Cases', hash: '#projekter' },
-    { label: 'Arbejdsform', hash: '#arbejdsform' },
-    { label: 'Kontakt', hash: '#kontakt' },
+    { num: 1, label: 'Om mig', hash: '#about' },
+    { num: 2, label: 'Cases', hash: '#projekter' },
+    { num: 3, label: 'Arbejdsform', hash: '#arbejdsform' },
+    { num: 4, label: 'Kontakt', hash: '#kontakt' },
 ]
 </script>
+
 <template>
-    <nav :class="{ open: menuOpen }">
-        <RouterLink to="/" class="nav-logo" @click="menuOpen = false">V<span>.</span>Dev</RouterLink>
+    <nav class="nav" :class="{ 'nav--open': menuOpen }" aria-label="Hovedmenu">
+        <div class="nav__inner">
+            <RouterLink to="/" class="nav__logo" @click="menuOpen = false">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <polygon points="12,3 22,20 2,20" fill="none" stroke="var(--overprint)" stroke-width="2.5" stroke-linejoin="round" />
+                </svg>
+                Valdemar
+            </RouterLink>
 
-        <button class="nav-toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <MonkeySwitch size="small" class="nav__switch" />
 
-        <ul class="nav-links">
-            <li v-for="link in links" :key="link.hash">
-                <RouterLink :to="{ path: '/', hash: link.hash }" @click="menuOpen = false">{{ link.label }}</RouterLink>
-            </li>
-        </ul>
+            <button class="nav__toggle" type="button" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen"
+                aria-controls="nav-links">
+                <span class="visually-hidden">{{ menuOpen ? 'Luk menu' : 'Åbn menu' }}</span>
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
 
-        <div class="nav-dot" title="Åben for fuldtidsstilling"></div>
+            <ul id="nav-links" class="nav__links">
+                <li v-for="link in links" :key="link.hash">
+                    <RouterLink :to="{ path: '/', hash: link.hash }" class="nav__link" @click="menuOpen = false">
+                        <span class="nav__num" aria-hidden="true">{{ link.num }}</span>{{ link.label }}
+                    </RouterLink>
+                </li>
+            </ul>
+        </div>
     </nav>
 </template>
 
-
 <style scoped>
-nav {
+.nav {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto 0;
     z-index: 100;
+    background: rgba(230, 235, 220, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.6rem var(--pad);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 1.25rem 4rem;
-    background: rgba(9, 48, 40, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(215, 151, 6, 0.15);
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
-.nav-logo {
-    font-family: var(--serif);
-    font-size: 1.4rem;
-    color: var(--cream);
-    letter-spacing: 0.01em;
-    z-index: 101;
-
-    span {
-        color: var(--gold);
-    }
+.nav__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--pine);
+    text-decoration: none;
 }
 
-.nav-links {
+.nav__links {
     display: flex;
-    gap: 2.5rem;
+    gap: 0.25rem;
     list-style: none;
-    font-size: 0.875rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-
-    a:hover {
-        color: var(--cream);
-        transition: color 0.2s;
-    }
 }
 
-.nav-dot {
-    width: 8px;
-    height: 8px;
+/* desktop order: logo · links · switch */
+.nav__switch { order: 3; }
+.nav__links { order: 2; }
+
+.nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.nav__link:hover {
+    background: var(--paper);
+}
+
+.nav__num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid var(--overprint);
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 8px rgba(215, 151, 6, 0.6);
-    animation: pulse-dot 2s ease-in-out infinite;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--overprint);
 }
 
-.nav-toggle {
+.nav__toggle {
     display: none;
     flex-direction: column;
+    justify-content: center;
     gap: 5px;
+    width: 44px;
+    height: 44px;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 4px;
-    z-index: 101;
-
-    span {
-        display: block;
-        width: 22px;
-        height: 1.5px;
-        background: var(--cream);
-        border-radius: 2px;
-        transition: transform 0.25s, opacity 0.25s;
-        transform-origin: center;
-    }
 }
 
-nav.open .nav-toggle span:nth-child(1) {
-    transform: translateY(6.5px) rotate(45deg);
+.bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 0 auto;
+    background: var(--pine);
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
 }
 
-nav.open .nav-toggle span:nth-child(2) {
-    opacity: 0;
+@media (max-width: 960px) {
+    .nav__link { padding: 0 0.6rem; }
+    .nav__num { display: none; }
 }
 
-nav.open .nav-toggle span:nth-child(3) {
-    transform: translateY(-6.5px) rotate(-45deg);
-}
+@media (max-width: 760px) {
+    .nav__toggle { display: flex; order: 3; }
+    .nav__switch { order: 2; margin-left: auto; }
+    .nav__links { order: 4; }
 
-@keyframes pulse-dot {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.6;
-        transform: scale(0.85);
-    }
-}
-
-@media (max-width: 768px) {
-    nav {
-        padding: 1.1rem 1.5rem;
-        flex-wrap: wrap;
-    }
-
-    .nav-toggle {
-        display: flex;
-    }
-
-    .nav-dot {
-        display: none;
-    }
-
-    .nav-links {
+    .nav__links {
         display: none;
         width: 100%;
         flex-direction: column;
-        gap: 0;
-        padding: 1rem 0 0.5rem;
-        border-top: 1px solid rgba(215, 151, 6, 0.1);
-        margin-top: 0.5rem;
-
-        li a {
-            display: block;
-            padding: 0.75rem 0;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            border-bottom: 1px solid rgba(255, 243, 198, 0.05);
-        }
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid var(--line);
     }
 
-    nav.open .nav-links {
-        display: flex;
-    }
+    .nav--open .nav__links { display: flex; }
+    .nav__link { width: 100%; padding: 0 0.5rem; }
+
+    .nav--open .bar:nth-child(2) { transform: translateY(7px) rotate(45deg); }
+    .nav--open .bar:nth-child(3) { opacity: 0; }
+    .nav--open .bar:nth-child(4) { transform: translateY(-7px) rotate(-45deg); }
 }
 </style>

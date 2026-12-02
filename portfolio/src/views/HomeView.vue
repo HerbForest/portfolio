@@ -9,14 +9,9 @@ import ContactSection from '@/components/ContactSection.vue'
 
 <template>
     <HeroSection />
-    <hr class="divider">
     <AboutSection />
-    <hr class="divider">
     <ProjectsSection />
-    <hr class="divider">
     <InterestsSection />
-    <hr class="divider">
     <WordPressSection />
-    <hr class="divider">
     <ContactSection />
 </template>
